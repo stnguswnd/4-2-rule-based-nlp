@@ -1,0 +1,271 @@
+{
+  "timestamp_utc": "2026-12-28T05:30:46.304299+00:00",
+  "python": "3.13.5",
+  "seed": 42,
+  "lexicon": {
+    "base_unique": 264,
+    "domain_new": 32,
+    "total_unique": 296,
+    "conflicts": 0
+  },
+  "id_overlap": 0,
+  "text_overlap": 0,
+  "n": 65,
+  "unique_sentences": 65,
+  "positive_sentences": {
+    "email": 11,
+    "phone": 10,
+    "date": 11,
+    "amount": 11,
+    "url": 12
+  },
+  "metrics": {
+    "email": {
+      "TP": 11,
+      "FP": 0,
+      "FN": 0,
+      "precision_denominator": 11,
+      "recall_denominator": 11,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "phone": {
+      "TP": 10,
+      "FP": 0,
+      "FN": 0,
+      "precision_denominator": 10,
+      "recall_denominator": 10,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "date": {
+      "TP": 11,
+      "FP": 0,
+      "FN": 0,
+      "precision_denominator": 11,
+      "recall_denominator": 11,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "amount": {
+      "TP": 11,
+      "FP": 0,
+      "FN": 0,
+      "precision_denominator": 11,
+      "recall_denominator": 11,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "url": {
+      "TP": 13,
+      "FP": 0,
+      "FN": 0,
+      "precision_denominator": 13,
+      "recall_denominator": 13,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "failures": [],
+  "zero_denominator_policy": 0.0,
+  "annotation_source": "independent AI-authored; not human-verified",
+  "human_reviewed": false,
+  "gold_sha256": "f8bdb6da86be2159797fa460e516e69df0c304473a498a6581915c3e0cad639f",
+  "challenge_separate": {
+    "n": 7,
+    "unique_sentences": 7,
+    "positive_sentences": {
+      "email": 1,
+      "phone": 2,
+      "date": 1,
+      "amount": 2,
+      "url": 1
+    },
+    "metrics": {
+      "email": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "precision_denominator": 0,
+        "recall_denominator": 1,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "phone": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 2,
+        "precision_denominator": 0,
+        "recall_denominator": 2,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "date": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "precision_denominator": 0,
+        "recall_denominator": 1,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "amount": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 2,
+        "precision_denominator": 0,
+        "recall_denominator": 2,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "url": {
+        "TP": 0,
+        "FP": 0,
+        "FN": 1,
+        "precision_denominator": 0,
+        "recall_denominator": 1,
+        "precision": 0.0,
+        "recall": 0.0
+      }
+    },
+    "failures": [
+      {
+        "id": "challenge-01",
+        "text": "국제전화 +82-10-1234-5678 안내",
+        "expected": [
+          {
+            "type": "phone",
+            "start": 5,
+            "end": 21,
+            "raw": "+82-10-1234-5678",
+            "normalized": "010-1234-5678",
+            "currency": null
+          }
+        ],
+        "predicted": [],
+        "missing_types": [
+          "phone"
+        ],
+        "extra_types": []
+      },
+      {
+        "id": "challenge-02",
+        "text": "공백 번호 010 1234 5678 안내",
+        "expected": [
+          {
+            "type": "phone",
+            "start": 6,
+            "end": 19,
+            "raw": "010 1234 5678",
+            "normalized": "010-1234-5678",
+            "currency": null
+          }
+        ],
+        "predicted": [],
+        "missing_types": [
+          "phone"
+        ],
+        "extra_types": []
+      },
+      {
+        "id": "challenge-03",
+        "text": "예약일 2024.01.15 안내",
+        "expected": [
+          {
+            "type": "date",
+            "start": 4,
+            "end": 14,
+            "raw": "2024.01.15",
+            "normalized": "2024-01-15",
+            "currency": null
+          }
+        ],
+        "predicted": [],
+        "missing_types": [
+          "date"
+        ],
+        "extra_types": []
+      },
+      {
+        "id": "challenge-04",
+        "text": "금액 일억 이천만원 안내",
+        "expected": [
+          {
+            "type": "amount",
+            "start": 3,
+            "end": 10,
+            "raw": "일억 이천만원",
+            "normalized": "120000000",
+            "currency": "KRW"
+          }
+        ],
+        "predicted": [],
+        "missing_types": [
+          "amount"
+        ],
+        "extra_types": []
+      },
+      {
+        "id": "challenge-05",
+        "text": "비용 £100 안내",
+        "expected": [
+          {
+            "type": "amount",
+            "start": 3,
+            "end": 7,
+            "raw": "£100",
+            "normalized": "100",
+            "currency": "GBP"
+          }
+        ],
+        "predicted": [],
+        "missing_types": [
+          "amount"
+        ],
+        "extra_types": []
+      },
+      {
+        "id": "challenge-06",
+        "text": "국제화 링크 https://예시.한국/path 안내",
+        "expected": [
+          {
+            "type": "url",
+            "start": 7,
+            "end": 25,
+            "raw": "https://예시.한국/path",
+            "normalized": "https://예시.한국/path",
+            "currency": null
+          }
+        ],
+        "predicted": [],
+        "missing_types": [
+          "url"
+        ],
+        "extra_types": []
+      },
+      {
+        "id": "challenge-07",
+        "text": "메일 \"a b\"@example.com 안내",
+        "expected": [
+          {
+            "type": "email",
+            "start": 3,
+            "end": 20,
+            "raw": "\"a b\"@example.com",
+            "normalized": "\"a b\"@example.com",
+            "currency": null
+          }
+        ],
+        "predicted": [],
+        "missing_types": [
+          "email"
+        ],
+        "extra_types": []
+      }
+    ],
+    "zero_denominator_policy": 0.0,
+    "annotation_source": "independent AI-authored; not human-verified",
+    "human_reviewed": false,
+    "gold_sha256": "6d20ef5ccc55c87779ab3b6a4a597c32ebb7ba52cd5ddd72f9c5baa5c73ef051"
+  }
+}
