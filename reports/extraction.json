@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-28T05:30:46.304299+00:00",
+  "timestamp_utc": "2026-12-28T06:59:33.799438+00:00",
   "python": "3.13.5",
   "seed": 42,
   "lexicon": {
@@ -68,9 +68,9 @@
   },
   "failures": [],
   "zero_denominator_policy": 0.0,
-  "annotation_source": "independent AI-authored; not human-verified",
-  "human_reviewed": false,
-  "gold_sha256": "f8bdb6da86be2159797fa460e516e69df0c304473a498a6581915c3e0cad639f",
+  "annotation_source": "independent AI-authored; human checklist approved",
+  "human_reviewed": true,
+  "gold_sha256": "c4a68489c5c43d6b4483487854da07660aac7b4d2905849a2c2412876d1efa8b",
   "challenge_separate": {
     "n": 7,
     "unique_sentences": 7,
@@ -264,8 +264,10 @@
       }
     ],
     "zero_denominator_policy": 0.0,
-    "annotation_source": "independent AI-authored; not human-verified",
-    "human_reviewed": false,
-    "gold_sha256": "6d20ef5ccc55c87779ab3b6a4a597c32ebb7ba52cd5ddd72f9c5baa5c73ef051"
-  }
+    "annotation_source": "independent AI-authored; human checklist approved",
+    "human_reviewed": true,
+    "gold_sha256": "6d3568706f2719305c8ff62968621410e46e66858df5d3b5706da5881cb49772",
+    "human_review_checklist_sha256": "195ebc44247562083ae33b35ea0b7a1b906d750a75dca9bc6218f8748ce3064e"
+  },
+  "human_review_checklist_sha256": "195ebc44247562083ae33b35ea0b7a1b906d750a75dca9bc6218f8748ce3064e"
 }

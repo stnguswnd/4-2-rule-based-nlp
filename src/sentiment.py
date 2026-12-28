@@ -12,6 +12,7 @@ DOUBLE = re.compile(r'지\s*않(?:은|았던)\s*것(?:은|이)\s*아니(?:다|�
 NEG_AFTER = re.compile(r'지\s*(?:않|못|안)')
 # Prefix tokens must stand alone and be directly adjacent through optional emphasis.
 NEG_BEFORE = re.compile(r'(?:^|\s)(안|못)\s*(?:(?:매우|정말)\s*)?$')
+# Only the nearest 매우/정말 before a term, optionally followed by 안/못.
 EMPHASIS = re.compile(r'(?:^|\s)(매우|정말)\s*(?:(?:안|못)\s*)?$')
 
 
@@ -32,6 +33,7 @@ class SentimentAnalyzer:
                     raise ValueError('colliding lemma forms')
                 forms[form]=term
         self.forms=forms
+        # Escape each literal alias and give the longest form precedence at the same offset.
         self.pattern=re.compile('|'.join(map(re.escape,sorted(forms,key=lambda value:(-len(value),value)))))
 
     def analyze(self,text,stage='double',emphasis_factor=1.5):

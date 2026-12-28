@@ -4,5 +4,6 @@ __pycache__/
 .env
 .env.*
 data/raw/
-data/reviews.tsv
-data/development.tsv
+local/
+/tests/gold_extraction.jsonl
+/tests/challenge_extraction.jsonl

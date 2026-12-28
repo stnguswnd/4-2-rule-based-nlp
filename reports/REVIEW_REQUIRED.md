@@ -1,10 +1,35 @@
-# 사람 검토가 남은 항목
+# 정답 검토 결과와 남은 범위
 
-추출 정답 65문장과 도전 7문장은 추출기 출력을 정답으로 복사하지 않고 `tests/build_gold.py`의 별도 리터럴 주석으로 작성했다. 다만 작성자는 AI이며 사람의 독립 판정으로 인증된 자료가 아니다. 각 행에 `human_reviewed:false`를 보존했고 전체 상태를 MANUAL로 남긴다. 원문 위치는 명시한 raw 문자열의 위치로만 계산하며 `src.extract`를 import하지 않는다.
+사용자가 독립적으로 작성된 AI 초안 **72문장 모두를 승인**했다. 추출기가 출력한 값을 정답으로 복사하지 않았다. [평가 결과](extraction.json)의 기본 표본과 별도 도전 표본에 각각 `human_reviewed=true`가 기록됐다.
 
-1. `tests/gold_extraction.jsonl`과 `tests/challenge_extraction.jsonl`의 원문·유형·[start,end)·정규값·통화를 확인한다. 가상 연락처 fixture와 reserved example 도메인만 포함했다.
-2. `python review.py --init`로 생성한 `local/extraction_review.csv`의 72행에 실제 검토자가 status/reviewer/reviewed_at/notes를 기록한다. 기존 양식은 덮어쓰지 않는다.
-3. 수정이 있으면 정답 JSONL을 먼저 고친다. Test에 맞춰 규칙을 바꾸려면 기존 성적을 보존하고 새 개발 데이터와 별도 최종 평가를 마련한다.
-4. `python review.py --check` 실행 후 `python evaluate.py --gold tests/gold_extraction.jsonl --reviews data/reviews.tsv`로 다시 계산한다. 미승인 행이 있으면 검토기는 종료 코드2와 MANUAL을 반환한다.
+| 표본 | 승인 문장 | TP | FP | FN |
+|---|---:|---:|---:|---:|
+| 기본 | 65/65 | 56 | 0 | 0 |
+| 도전 | 7/7 | 0 | 0 | 7 |
 
-자체 감성사전의 의미·점수와 `FAILURE_ANALYSIS.md`의 원인 설명도 AI 초안이다. 사람이 검토했다고 표시하지 않는다. NSMC 감성 정답은 공개 레이블 자료에서 가져온 별점 기반 이진 라벨이며 본 작업에서 새로 사람 태깅한 자료가 아니다. 원격 origin은 미설정이며 push하지 않았다.
+승인은 원문과 정답의 대응 관계에 대한 판정이다. 기본 표본에는 추출할 값이 없는 문장 12개도 포함한다. 모델의 정답 수와 검토 문장 수의 단위가 다르다.
+
+## 기존 승인 재검증
+
+```powershell
+.venv/Scripts/python.exe review.py --check
+.venv/Scripts/python.exe evaluate.py --gold tests/gold_extraction.jsonl --reviews data/reviews.tsv
+```
+
+- `local/extraction_review.csv`의 상태·검토자·시각을 두 JSONL의 ID와 승인 정보에 대조한다. 현재 승인 72건, 대기 0건으로 종료 코드 0이다. 미승인 또는 메타데이터 불일치는 종료 코드 2이며 중복·누락 ID는 입력 오류다.
+- `review.py --init`은 검토표가 없을 때만 빈 양식을 만든다. 개인 검토표가 없는 새 복제본에서도 평가는 가능하며, 로컬 승인을 자동으로 부여하지 않는다. `tests/build_gold.py`는 초안 생성용이므로 승인 자료가 있으면 두 파일을 쓰기 전에 중단한다.
+- 검토자와 시각은 로컬에 보존한다. 원본 검토표와 해당 정보가 포함된 JSONL을 그대로 커밋하거나 외부에 공유하지 않는다.
+
+## 사전과 실패 분석의 검증 범위
+
+과제 원문 4절은 사전 구축과 실패 분석, 데이터 준비 체크리스트는 신규 도메인 단어 30개 이상을 요구한다. 사전 점수와 [실패 원인 해석](FAILURE_ANALYSIS.md)은 AI가 작성했다. 사용자의 별도 승인은 원문 필수 요건에 없으며, 추출 정답 72건의 승인 범위에도 포함되지 않는다. NSMC 평가는 기존 공개 레이블을 사용했다.
+
+`python -m unittest discover -s tests -p test_evidence.py -v`로 [검증 코드](../tests/test_evidence.py)를 재실행할 수 있다.
+
+| 검증 항목 | 확인 결과 |
+|---|---|
+| 일반 264개와 고객 문의용 32개 | 표제어별 매칭 1회, 등록 점수 일치, 근거 누락 0개 |
+| 별도 도전 7건 | 분석표와 재실행의 실패 ID 일치, 모두 누락(FN) |
+| 영화 리뷰 오분류 | 저장한 20건의 점수·판정·규칙 경로 재현, 그중 분석한 12건의 ID·정답·예측·점수 일치 |
+
+자동 검사는 관찰된 현상과 계산을 대조한다. 점수 크기가 적절한지, 반문이나 반어로 해석한 이유에 독자도 동의하는지는 확인하지 않았다.

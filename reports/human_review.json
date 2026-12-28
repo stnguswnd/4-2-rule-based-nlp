@@ -1,0 +1,12 @@
+{
+  "mission": "4-2",
+  "status": "review_validated",
+  "generated_utc": "2026-12-28T06:59:34.302728+00:00",
+  "review_count": 72,
+  "review_file": "local/extraction_review.csv",
+  "review_sha256": "195ebc44247562083ae33b35ea0b7a1b906d750a75dca9bc6218f8748ce3064e",
+  "backup": "local/review_backups/20261228T065932-7c4430a64f",
+  "scope": "추출 정답 승인 후 고정 평가를 다시 계산했습니다. 감성 오류의 원인 해석과 추가 규칙 개선은 별도 검토 대상입니다.",
+  "training_performed": false,
+  "overall_mission_pass": false
+}

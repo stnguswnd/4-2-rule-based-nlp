@@ -1,7 +1,7 @@
 """Independent AI-authored extraction annotations; never import or call the extractor.
 
 All addresses use reserved example domains and all phone strings are fictional
-specification fixtures. Humans have not reviewed these annotations.
+specification fixtures. The generated drafts never imply human approval.
 """
 import json
 from pathlib import Path
@@ -19,7 +19,7 @@ def record(identifier,text,entities,subset='benchmark'):
             'subset':subset,'annotation_source':'AI-authored independent specification examples','human_reviewed':False}
 
 
-def build():
+def build(folder=None):
     """Write 50 unique single-type positives plus mixed/negative cases and a separate challenge set."""
     rows=[]
     groups={
@@ -49,7 +49,12 @@ def build():
                ('비용 £100 안내',[('amount','£100','100','GBP')]),
                ('국제화 링크 https://예시.한국/path 안내',[('url','https://예시.한국/path','https://예시.한국/path',None)]),
                ('메일 "a b"@example.com 안내',[('email','"a b"@example.com','"a b"@example.com',None)])]
-    folder=Path(__file__).resolve().parent
+    folder=Path(__file__).resolve().parent if folder is None else Path(folder)
+    for name in ('gold_extraction.jsonl','challenge_extraction.jsonl'):
+        path = folder/name
+        if path.exists() and any(json.loads(line).get('human_reviewed')
+                                 for line in path.read_text(encoding='utf8').splitlines() if line.strip()):
+            raise FileExistsError('refusing to overwrite reviewed annotations')
     for name,items in [('gold_extraction.jsonl',rows),('challenge_extraction.jsonl',[record(f'challenge-{i:02d}',text,entities,'challenge') for i,(text,entities) in enumerate(challenge,1)])]:
         (folder/name).write_text('\n'.join(json.dumps(row,ensure_ascii=False) for row in items)+'\n',encoding='utf8')
     print(f'independent AI-authored benchmark={len(rows)}, challenge={len(challenge)}, human_reviewed=False')

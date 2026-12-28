@@ -34,6 +34,7 @@ def phone(raw):
 
 def calendar_date(raw):
     """Validate actual calendar dates (including leap years) with datetime.date."""
+    # The date candidate already enforces separators. Read year, month, day in order.
     numbers = list(map(int, re.findall(r'[0-9]+', raw)))
     if len(numbers) != 3:
         raise ValueError('expected year month day')
@@ -45,9 +46,11 @@ def _small_korean_number(text):
     text = text.strip()
     if not text:
         return 1
+    # A unit-free subtotal consists entirely of ASCII digits.
     if re.fullmatch(r'[0-9]+', text):
         return int(text)
     position, total, previous = 0, 0, 10000
+    # Optional coefficient plus a small unit, or trailing digits without a unit.
     for match in re.finditer(r'([0-9]*)([천백십])|([0-9]+)$', text):
         if match.start() != position:
             raise ValueError('invalid small Korean numeral')
@@ -84,17 +87,21 @@ def amount(raw):
         if remaining:
             total += _small_korean_number(remaining)
         return str(total), currency
+    # Whole number or correctly grouped thousands, optionally one or two decimal places.
     if not re.fullmatch(r'(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:\.[0-9]{1,2})?', text):
         raise ValueError('invalid decimal or thousands separators')
     try:
         value = Decimal(text.replace(',', ''))
     except InvalidOperation as error:
         raise ValueError('invalid amount') from error
-    return format(value.normalize(), 'f'), currency
+    # Decimal.normalize() rounds long amounts to the active context precision.
+    digits = format(value, 'f')
+    return (digits.rstrip('0').rstrip('.') if '.' in digits else digits), currency
 
 
 def url(raw):
     """Normalize scheme/host, preserving path case, query and fragment."""
+    # Explicit HTTP(S) prefixes are preserved. Bare www hosts receive HTTPS.
     value = raw if re.match(r'https?://',raw,re.I) else 'https://' + raw
     parts = urlsplit(value)
     if not parts.hostname or parts.username or parts.password:

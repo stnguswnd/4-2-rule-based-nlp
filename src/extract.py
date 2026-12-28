@@ -42,8 +42,8 @@ def extract(text):
                                      ('amount',AMOUNT,normalize.amount)):
         for match in pattern.finditer(text):
             raw = _trim_url(match.group()) if kind=='url' else match.group()
-            if kind=='amount' and raw.startswith('$') and raw.endswith('.'):
-                raw=raw[:-1]  # A single sentence-ending dot is not part of a decimal amount.
+            if kind=='amount' and raw.startswith('$') and raw.endswith(('.', ',')):
+                raw=raw[:-1]  # Strip one sentence separator, preserving thousands and cents.
             start, end = match.start(), match.start()+len(raw)
             if any(start < other_end and end > other_start for other_start,other_end in owned):
                 continue

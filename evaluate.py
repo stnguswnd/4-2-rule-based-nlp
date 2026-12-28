@@ -15,6 +15,7 @@ import matplotlib.pyplot as plt
 from src.extract import extract,redact
 from src.lexicon import load_lexicon
 from src.sentiment import SentimentAnalyzer
+from review import review_status
 
 TYPES=('email','phone','date','amount','url')
 STAGES=('lexicon','negation','emphasis','double')
@@ -29,6 +30,11 @@ def extraction_metrics(path):
     """Compute per-type TP/FP/FN; undefined precision/recall are 0 with denominator recorded."""
     counts={kind:Counter(TP=0,FP=0,FN=0) for kind in TYPES}
     rows=[json.loads(line) for line in Path(path).read_text(encoding='utf8').splitlines() if line]
+    # A repeated annotation must not inflate either sentence or per-type coverage.
+    for field in ('id', 'text'):
+        values={row[field].strip() for row in rows}
+        if '' in values or len(values)!=len(rows):
+            raise ValueError(f'extraction {field} values must be nonempty and unique')
     failures=[]
     positive={kind:0 for kind in TYPES}
     for row in rows:
@@ -57,6 +63,21 @@ def extraction_metrics(path):
             'metrics':counts,'failures':failures,'zero_denominator_policy':0.,
             'annotation_source':'independent AI-authored; not human-verified','human_reviewed':False,
             'gold_sha256':hashlib.sha256(Path(path).read_bytes()).hexdigest()}
+
+
+def apply_review(extraction, challenge, paths, checklist):
+    """Attach aggregate approval evidence only for a fully matching pair of files."""
+    if not Path(checklist).is_file():
+        return
+    approved, total, digest = review_status(checklist, paths)
+    if approved != total:
+        return
+    for result, path in zip((extraction, challenge), paths):
+        if hashlib.sha256(Path(path).read_bytes()).hexdigest() != result['gold_sha256']:
+            raise ValueError('annotations changed during evaluation')
+    for result in (extraction, challenge):
+        result.update(human_reviewed=True, human_review_checklist_sha256=digest,
+                      annotation_source='independent AI-authored; human checklist approved')
 
 
 def classification_metrics(actual,predicted):
@@ -140,7 +161,10 @@ def main():
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     extraction=extraction_metrics(args.gold)
-    challenge=extraction_metrics('tests/challenge_extraction.jsonl')
+    challenge_path = Path('tests/challenge_extraction.jsonl')
+    challenge=extraction_metrics(challenge_path)
+    if Path(args.gold).resolve() == Path('tests/gold_extraction.jsonl').resolve():
+        apply_review(extraction, challenge, (args.gold, challenge_path), 'local/extraction_review.csv')
     sentiment=sentiment_metrics(args.reviews)
     _,lexicon=load_lexicon()
     if extraction['n']<50 or any(n<10 for n in extraction['positive_sentences'].values()) or sentiment['n']<100:
