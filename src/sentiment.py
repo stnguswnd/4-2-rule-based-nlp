@@ -1,4 +1,4 @@
-"""Transparent lexical scoring with local negation, intensification and one double-negation type."""
+"""Transparent lexical scoring with local negation, intensification and bounded double-negation and predicate-denial forms."""
 import re
 from .lexicon import load_lexicon
 
@@ -8,6 +8,8 @@ CLAUSE = re.compile(r'[.!?;,\n]+|하지만|그러나|그런데|지만')
 TOKEN = re.compile(r'\w+|[^\w\s]',re.UNICODE)
 # Long double-negation form first; the whole suffix is consumed once.
 DOUBLE = re.compile(r'지\s*않(?:은|았던)\s*것(?:은|이)\s*아니(?:다|에요|었어요|었다)?')
+# Copular denial reverses a predicate once: 재미없는 건 아니야 -> weak positive.
+PREDICATE_DENIAL = re.compile(r'(?:는|은|던)\s*(?:건|것(?:은|이))\s*아니(?:야|다|에요|었어요|었다)?(?=$|[\s.!?;,])')
 # Suffix supports present/past polite conjugations through stem matching.
 NEG_AFTER = re.compile(r'지\s*(?:않|못|안)')
 # Prefix tokens must stand alone and be directly adjacent through optional emphasis.
@@ -65,6 +67,11 @@ class SentimentAnalyzer:
                     multiplier=.5
                     end=match.end()+double.end()
                     rule='double_negation_attenuated'
+                elif level>=3 and PREDICATE_DENIAL.match(suffix):
+                    denial = PREDICATE_DENIAL.match(suffix)
+                    sign, multiplier = -1, .5
+                    end = match.end()+denial.end()
+                    rule = 'predicate_denial_attenuated'
                 elif level>=1 and (NEG_AFTER.match(suffix) or NEG_BEFORE.search(prefix)):
                     sign=-1
                     rule='negation'

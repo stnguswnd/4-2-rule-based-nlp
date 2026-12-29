@@ -1,0 +1,71 @@
+test_all_headwords_score_once (test_evidence.EvidenceTests) ... ok
+test_challenge_matches_analysis (test_evidence.EvidenceTests) ... ok
+test_sentiment_errors_and_documented_scores (test_evidence.EvidenceTests) ... ok
+test_amounts (test_review.ReviewTests) ... ok
+test_changed_during_evaluation (test_review.ReviewTests) ... ok
+test_complete_evidence (test_review.ReviewTests) ... ok
+test_duplicate_id (test_review.ReviewTests) ... ok
+test_generator_checks_both_before_writing (test_review.ReviewTests) ... ok
+test_partial_or_stale (test_review.ReviewTests) ... ok
+test_repeated_sentence_cannot_inflate_coverage (test_review.ReviewTests) ... ok
+test_bad_comma (test_rules.ExtractionTests)
+Malformed thousands separators do not produce shorter amount matches. ... ok
+test_currency (test_rules.ExtractionTests)
+USD and KRW remain distinct; decimal normalization is exact. ... ok
+test_email_case (test_rules.ExtractionTests)
+Domain case folds; local part, plus and dots survive. ... ok
+test_inconsistent_date (test_rules.ExtractionTests)
+Mixed delimiters and impossible days are rejected as whole candidates. ... ok
+test_input_type (test_rules.ExtractionTests)
+Nonstring input fails clearly; empty input yields no entities. ... ok
+test_invalid_email (test_rules.ExtractionTests)
+Malformed dot sequence is rejected after candidate matching. ... ok
+test_korean_money (test_rules.ExtractionTests)
+Large units are summed rather than concatenating all digits. ... ok
+test_leap (test_rules.ExtractionTests)
+Gregorian leap-year rules distinguish 2000, 1900 and 2023. ... ok
+test_phone_long_rejected (test_rules.ExtractionTests)
+A valid-looking substring inside a longer digit string is never emitted. ... ok
+test_phone_variants (test_rules.ExtractionTests)
+Seoul and three-digit prefixes reconstruct correctly. ... ok
+test_redaction (test_rules.ExtractionTests)
+Contact text is removed before third-party review logging. ... ok
+test_repeats (test_rules.ExtractionTests)
+Repeated equal entities retain independent original offsets. ... ok
+test_url_owns_nested (test_rules.ExtractionTests)
+Date/email/amount-looking URL content is not independently extracted. ... ok
+test_url_parentheses (test_rules.ExtractionTests)
+Balanced path parentheses remain; unmatched enclosing punctuation is removed. ... ok
+test_usd_sentence_punctuation (test_rules.ExtractionTests)
+A dollar amount excludes one trailing sentence dot; malformed decimals remain rejected. ... ok
+test_denial_stage_and_clause_are_bounded (test_rules.PredicateDenialTests) ... ok
+test_existing_double_negation_unchanged (test_rules.PredicateDenialTests) ... ok
+test_negative_predicate_denied_is_weak_positive (test_rules.PredicateDenialTests) ... ok
+test_positive_predicate_denied_is_weak_negative (test_rules.PredicateDenialTests) ... ok
+test_ablation_mutation (test_rules.SentimentTests)
+Deliberately disabling suffix negation flips the expected sign in isolation. ... ok
+test_bad_stage (test_rules.SentimentTests)
+Unknown stage or nonpositive multiplier is rejected. ... ok
+test_clause_boundary (test_rules.SentimentTests)
+Negation does not leak across a sentence or contrast clause. ... ok
+test_double_negation (test_rules.SentimentTests)
+The supported long expression is consumed once and yields attenuated positive. ... ok
+test_lexicon_sizes (test_rules.SentimentTests)
+Count distinct base entries and genuinely new domain words. ... ok
+test_longest_domain (test_rules.SentimentTests)
+Long domain phrases prevent constituent terms from being scored twice. ... ok
+test_metrics_independent (test_rules.SentimentTests)
+Known confusion [[1,1],[0,2]] gives accuracy .75 and macro F1 11/15. ... ok
+test_negation_emphasis (test_rules.SentimentTests)
+맛있다 +2 times past negation -1 and emphasis 1.5 equals -3. ... ok
+test_prefix_negation (test_rules.SentimentTests)
+안/못 prefix tokens reverse only the adjacent expression. ... ok
+test_preserved_offsets (test_rules.SentimentTests)
+Tokens/clauses retain slices of the unmodified Unicode input. ... ok
+test_zero_reasons (test_rules.SentimentTests)
+Unregistered terms and exact cancellation are distinguishable despite label 0. ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.017s
+
+OK

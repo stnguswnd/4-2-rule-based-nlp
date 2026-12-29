@@ -1,0 +1,118 @@
+{
+  "extraction_n": 65,
+  "extraction_failures": 0,
+  "challenge_failures": 7,
+  "sentiment_n": 500,
+  "stages": {
+    "lexicon": {
+      "n": 500,
+      "accuracy": 0.638,
+      "macro_f1": 0.6212992990898629,
+      "class_f1": [
+        0.7008264462809918,
+        0.5417721518987342
+      ],
+      "confusion_actual_rows_predicted_columns": [
+        [
+          212,
+          33
+        ],
+        [
+          148,
+          107
+        ]
+      ],
+      "zero_count": 292,
+      "zero_rate": 0.584,
+      "no_terms_count": 281,
+      "zero_actual_label_counts": {
+        "1": 141,
+        "0": 151
+      }
+    },
+    "negation": {
+      "n": 500,
+      "accuracy": 0.64,
+      "macro_f1": 0.6237206502107164,
+      "class_f1": [
+        0.7019867549668874,
+        0.5454545454545454
+      ],
+      "confusion_actual_rows_predicted_columns": [
+        [
+          212,
+          33
+        ],
+        [
+          147,
+          108
+        ]
+      ],
+      "zero_count": 291,
+      "zero_rate": 0.582,
+      "no_terms_count": 281,
+      "zero_actual_label_counts": {
+        "1": 140,
+        "0": 151
+      }
+    },
+    "emphasis": {
+      "n": 500,
+      "accuracy": 0.642,
+      "macro_f1": 0.6261346500077279,
+      "class_f1": [
+        0.703150912106136,
+        0.5491183879093199
+      ],
+      "confusion_actual_rows_predicted_columns": [
+        [
+          212,
+          33
+        ],
+        [
+          146,
+          109
+        ]
+      ],
+      "zero_count": 290,
+      "zero_rate": 0.58,
+      "no_terms_count": 281,
+      "zero_actual_label_counts": {
+        "1": 139,
+        "0": 151
+      }
+    },
+    "double": {
+      "n": 500,
+      "accuracy": 0.642,
+      "macro_f1": 0.6261346500077279,
+      "class_f1": [
+        0.703150912106136,
+        0.5491183879093199
+      ],
+      "confusion_actual_rows_predicted_columns": [
+        [
+          212,
+          33
+        ],
+        [
+          146,
+          109
+        ]
+      ],
+      "zero_count": 290,
+      "zero_rate": 0.58,
+      "no_terms_count": 281,
+      "zero_actual_label_counts": {
+        "1": 139,
+        "0": 151
+      }
+    }
+  },
+  "lexicon": {
+    "base_unique": 264,
+    "domain_new": 32,
+    "total_unique": 296,
+    "conflicts": 0
+  }
+}

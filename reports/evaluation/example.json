@@ -1,0 +1,90 @@
+{
+  "entities": [
+    {
+      "type": "amount",
+      "start": 4,
+      "end": 11,
+      "raw": "1억 2천만원",
+      "normalized": "120000000",
+      "currency": "KRW"
+    }
+  ],
+  "sentiment": {
+    "stage": "double",
+    "score": -3.0,
+    "label": 0,
+    "zero_policy": "negative",
+    "zero_reason": null,
+    "matched_terms": 1,
+    "trace": [
+      {
+        "term": "좋다",
+        "matched": "좋",
+        "start": 20,
+        "end": 24,
+        "clause_start": 12,
+        "clause_end": 27,
+        "base_score": 2,
+        "negation_sign": -1,
+        "multiplier": 1.5,
+        "rule": "negation",
+        "emphasis": true,
+        "final_score": -3.0
+      }
+    ],
+    "clauses": [
+      {
+        "start": 0,
+        "end": 11,
+        "text": "참가비 1억 2천만원"
+      },
+      {
+        "start": 12,
+        "end": 27,
+        "text": " 응대가 정말 좋지 않았어요"
+      }
+    ],
+    "tokens": [
+      {
+        "text": "참가비",
+        "start": 0,
+        "end": 3
+      },
+      {
+        "text": "1억",
+        "start": 4,
+        "end": 6
+      },
+      {
+        "text": "2천만원",
+        "start": 7,
+        "end": 11
+      },
+      {
+        "text": ",",
+        "start": 11,
+        "end": 12
+      },
+      {
+        "text": "응대가",
+        "start": 13,
+        "end": 16
+      },
+      {
+        "text": "정말",
+        "start": 17,
+        "end": 19
+      },
+      {
+        "text": "좋지",
+        "start": 20,
+        "end": 22
+      },
+      {
+        "text": "않았어요",
+        "start": 23,
+        "end": 27
+      }
+    ]
+  }
+}

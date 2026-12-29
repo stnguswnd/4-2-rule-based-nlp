@@ -165,5 +165,29 @@ class SentimentTests(unittest.TestCase):
         with self.assertRaises(ValueError):self.analyzer.analyze('좋다',emphasis_factor=0)
 
 
+
+
+class PredicateDenialTests(unittest.TestCase):
+    def test_negative_predicate_denied_is_weak_positive(self):
+        result = SentimentAnalyzer().analyze('영화가 재미없는 건 아니야')
+        self.assertEqual(result['score'], 1)
+        self.assertEqual(result['label'], 1)
+        self.assertEqual(result['trace'][0]['rule'], 'predicate_denial_attenuated')
+
+    def test_positive_predicate_denied_is_weak_negative(self):
+        result = SentimentAnalyzer().analyze('영화가 재미있는 건 아니야')
+        self.assertEqual(result['score'], -1)
+        self.assertEqual(result['label'], 0)
+
+    def test_denial_stage_and_clause_are_bounded(self):
+        analyzer = SentimentAnalyzer()
+        self.assertEqual(analyzer.analyze('재미없는 건 아니야', stage='emphasis')['score'], -2)
+        self.assertEqual(analyzer.analyze('재미없다. 그건 아니야')['score'], -2)
+        self.assertEqual(analyzer.analyze('재미없는 건 아니야말로')['score'], -2)
+
+    def test_existing_double_negation_unchanged(self):
+        self.assertEqual(SentimentAnalyzer().analyze('좋지 않은 것은 아니다')['score'], 1)
+
+
 if __name__=='__main__':
     unittest.main()
